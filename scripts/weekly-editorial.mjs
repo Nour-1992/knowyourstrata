@@ -106,10 +106,34 @@ function parseStamp(s) {
 const sources = STATUS.sources || [];
 const byId = Object.fromEntries(sources.map((s) => [s.id, s]));
 
-const legalMoved = sources.filter(
-  (s) => !CURRENCY[s.id] && (s.status === 'changed' || s.status === 'error')
-);
+/* A source that could not be read is NOT a source that moved. Until
+   2026-12-07 an error counted as a legal move, so the bclaws outage of that
+   morning (13 BC legal sources and both BC stamps returned HTTP 502) produced a
+   pull request setting 23 pages to "a change was found and is under human
+   review", which was as false as a clean badge would have been: nothing was
+   found, BC simply was not read. */
+const legalMoved = sources.filter((s) => !CURRENCY[s.id] && s.status === 'changed');
+const unreadable = sources.filter((s) => s.status === 'error');
 const stampsMoved = sources.filter((s) => CURRENCY[s.id] && s.status === 'changed');
+
+/* Rule 3, error week: a run that could not read every source must not claim a
+   clean check, and must not claim a change either. Unless a legal source
+   really did change (then the human review path below still applies, and the
+   errors are listed with it), edit nothing and open no pull request. The badge
+   keeps last week's date, which is still true. Re-poll the watcher (/run) once
+   the upstream is back, then kick this workflow (/dispatch). */
+if (unreadable.length && !legalMoved.length) {
+  process.stdout.write(JSON.stringify({
+    abort: `${unreadable.length} of ${sources.length} sources could not be read this run (`
+      + unreadable.map((s) => `${s.id}${s.error ? ': ' + s.error : ''}`).join('; ')
+      + '). Nothing applied. Re-poll the watcher with /run once the upstream is back, then /dispatch.',
+    runDate: RUN_DATE,
+    lastRunAt,
+    unreadable: unreadable.map((s) => s.id),
+    edited: false
+  }, null, 2));
+  process.exit(0);
+}
 
 const summary = {
   runDate: RUN_DATE,
@@ -120,7 +144,7 @@ const summary = {
   stamps: [],
   badge: { files: 0, occurrences: 0, text: '' },
   currency: [],
-  errors: []
+  errors: unreadable.map((s) => `${s.id} could not be read this run${s.error ? ' (' + s.error + ')' : ''}; it was not checked`)
 };
 
 /* ---------------------------------------------------------------- badge */
