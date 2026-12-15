@@ -448,7 +448,7 @@
       }
       if(data&&data.error==='invalid_email'){
         fail('That email address does not look right — please check it.');
-      } else if(data&&data.error==='rate_limited'){
+      } else if(data&&data.error==='paused'){fail('Signups are paused for today. Please try again tomorrow.');} else if(data&&data.error==='rate_limited'){
         fail('Too many attempts just now. Please try again in a minute.');
       } else if(data&&data.error==='not_configured'){
         fail('The signup service is temporarily unavailable. Please try again later.');

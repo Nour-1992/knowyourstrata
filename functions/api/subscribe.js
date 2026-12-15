@@ -41,7 +41,7 @@ function looksLikeEmail(value) {
         confirm; nobody becomes an active subscriber, or gets the newsletter,
         without clicking that link.
      3. A daily ceiling. More than DAILY_CAP accepted signups in one UTC day is
-        an attack, not a good day; past it the form says to try again later. */
+        an attack, not a good day; past it the form says signups are paused for today. */
 const DAILY_CAP = 10;
 
 async function acceptedToday(env) {
@@ -103,7 +103,9 @@ export async function onRequestPost({ request, env }) {
 
   if (await acceptedToday(env) >= DAILY_CAP) {
     console.error('subscribe: daily cap reached');
-    return json({ ok: false, error: 'rate_limited' }, 429);
+    // Its own code, so the form can say "paused for today" rather than
+    // "try again in a minute", which is wrong for a cap that resets at midnight UTC.
+    return json({ ok: false, error: 'paused' }, 429);
   }
 
   let upstream;
