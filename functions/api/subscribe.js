@@ -15,6 +15,7 @@
  */
 
 import { count } from '../_lib/count.js';
+import { originAllowed } from '../_lib/origin.js';
 
 const BEEHIIV_API = 'https://api.beehiiv.com/v2';
 
@@ -41,15 +42,7 @@ function looksLikeEmail(value) {
         without clicking that link.
      3. A daily ceiling. More than DAILY_CAP accepted signups in one UTC day is
         an attack, not a good day; past it the form says to try again later. */
-const ALLOWED_ORIGINS = new Set(['https://knowyourstrata.com', 'https://www.knowyourstrata.com']);
 const DAILY_CAP = 10;
-
-function originAllowed(request) {
-  const origin = request.headers.get('origin') || '';
-  if (ALLOWED_ORIGINS.has(origin)) return true;
-  // Cloudflare Pages preview deployments, so a branch can still be tested.
-  return /^https:\/\/[a-z0-9-]+\.knowyourstrata\.pages\.dev$/.test(origin);
-}
 
 async function acceptedToday(env) {
   try {

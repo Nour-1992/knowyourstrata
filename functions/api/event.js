@@ -14,10 +14,14 @@
  * reason to show an error to a council trying to calculate a deadline.
  */
 import { count } from '../_lib/count.js';
+import { originAllowed } from '../_lib/origin.js';
 
 const NO_CONTENT = { status: 204, headers: { 'Cache-Control': 'no-store' } };
 
 export async function onRequestPost({ request, env }) {
+  // Since 15 December 2026: only the site's own pages are counted, so a script
+  // cannot inflate the numbers decisions are made on. Same silent 204.
+  if (!originAllowed(request)) return new Response(null, NO_CONTENT);
   try {
     let name = '';
     let detail = '';

@@ -11,6 +11,20 @@
 # no longer request it. The file is still served here for anything that still
 # links it, such as a page cached before the change.
 
+# Site-wide security headers (15 December 2026). HSTS keeps every visit on
+# HTTPS (no includeSubDomains or preload: the mail and verification records on
+# the domain are not websites, and preload is hard to undo). nosniff stops a
+# browser guessing a file's type, the referrer policy sends only the origin to
+# other sites, and the permissions policy switches off device features no page
+# here uses. No site-wide Content-Security-Policy: the pages carry inline
+# scripts and styles by design and calculators are embeddable, so a CSP would
+# need per-page hashes; the framing rules for the pack pages below stay.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), payment=()
+
 /assets/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
