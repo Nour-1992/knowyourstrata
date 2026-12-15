@@ -26,6 +26,44 @@ function looksLikeEmail(value) {
     && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
+/* Subscription bombing, 13 to 15 December 2026: 117 strangers' addresses were
+   pushed through this endpoint in three days (a normal month brings one or
+   two), and beehiiv sent each of them a welcome email. That is how list bombing
+   works: the bot is not trying to read the newsletter, it is flooding other
+   people's inboxes, and every complaint lands on our sending reputation.
+   Three layers, none of which stores anything about the visitor, so the
+   /privacy promise (no IP, no fingerprint, no cookie) still holds:
+     1. Same-origin only. The site's own form is a same-origin fetch, which
+        always carries an Origin header. A POST from anywhere else is answered
+        with a plain success and dropped, so a script learns nothing.
+     2. Double opt-in. beehiiv adds the address as pending and asks it to
+        confirm; nobody becomes an active subscriber, or gets the newsletter,
+        without clicking that link.
+     3. A daily ceiling. More than DAILY_CAP accepted signups in one UTC day is
+        an attack, not a good day; past it the form says to try again later. */
+const ALLOWED_ORIGINS = new Set(['https://knowyourstrata.com', 'https://www.knowyourstrata.com']);
+const DAILY_CAP = 10;
+
+function originAllowed(request) {
+  const origin = request.headers.get('origin') || '';
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  // Cloudflare Pages preview deployments, so a branch can still be tested.
+  return /^https:\/\/[a-z0-9-]+\.knowyourstrata\.pages\.dev$/.test(origin);
+}
+
+async function acceptedToday(env) {
+  try {
+    if (!env.DB) return 0;
+    const day = new Date().toISOString().slice(0, 10);
+    const row = await env.DB.prepare(
+      "SELECT count FROM events WHERE day = ? AND name = 'subscribed' AND detail = ''"
+    ).bind(day).first();
+    return row ? Number(row.count) || 0 : 0;
+  } catch (err) {
+    return 0;   // never let the counter take the form down
+  }
+}
+
 function json(body, status) {
   return new Response(JSON.stringify(body), {
     status,
@@ -47,6 +85,10 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: 'not_configured' }, 503);
   }
 
+  if (!originAllowed(request)) {
+    return json({ ok: true }, 200);
+  }
+
   let email = '';
   try {
     const contentType = request.headers.get('content-type') || '';
@@ -66,6 +108,11 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: 'invalid_email' }, 400);
   }
 
+  if (await acceptedToday(env) >= DAILY_CAP) {
+    console.error('subscribe: daily cap reached');
+    return json({ ok: false, error: 'rate_limited' }, 429);
+  }
+
   let upstream;
   try {
     upstream = await fetch(
@@ -78,7 +125,8 @@ export async function onRequestPost({ request, env }) {
         },
         body: JSON.stringify({
           email,
-          reactivate_existing: true,
+          reactivate_existing: false,
+          double_opt_override: 'on',
           send_welcome_email: true,
           utm_source: 'knowyourstrata.com',
           utm_medium: 'tool_page'
