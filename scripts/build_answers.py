@@ -68,7 +68,11 @@ def llms():
     out += ['## Guides', '',
             '- [What changes for Ontario condo boards on December 31, 2026](%s/on/december-31-2026-changes): '
             'the new requisition process (prescribed form, 20 day board answer, 40 day meeting clock), the reserved seat '
-            'moving to non-leased voting units, and which date decides (O. Reg. 48/01 ss. 79 to 81)' % SITE, '']
+            'moving to non-leased voting units, and which date decides (O. Reg. 48/01 ss. 79 to 81)' % SITE,
+            '- [Received a requisition? The 20 day response checklist](%s/on/requisition-response-checklist): '
+            'for an Ontario board receiving a requisition on or after December 31, 2026: received date, delivery, '
+            'the prescribed form, who may sign, the written answer within 20 days and the meeting within 40 '
+            '(Condominium Act s. 46; O. Reg. 48/01 ss. 12.2.1 to 12.2.7, 80)' % SITE, '']
     out += ['## About the site', '',
             '- [How we verify](%s/how-we-verify): the method behind every verification date' % SITE,
             '- [Monitoring record](%s/monitoring): every weekly source check and what it found' % SITE,
