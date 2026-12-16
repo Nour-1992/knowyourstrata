@@ -173,7 +173,7 @@ a{color:var(--spruce)}
 .kys-app:hover{background:var(--spruce-deep)}
 .kys-app svg{width:16px;height:16px;flex:none}
 .kys-app .kys-app-short{display:none}
-:root.kys-standalone .kys-app,.kys-embed .kys-app{display:none}
+:root.kys-standalone .kys-app,.kys-embed .kys-app,:root.kys-standalone .kys-menu-app,:root.kys-standalone .kys-foot-app{display:none}
 @media (max-width:860px){.kys-app{margin-left:auto}.kys-menu{margin-left:0}:root.kys-standalone .kys-menu{margin-left:auto}}
 @media (max-width:430px){.kys-app{padding:0 12px}.kys-app .kys-app-long{display:none}.kys-app .kys-app-short{display:inline}.kys-top-in{gap:10px}}
 /* Narrow phones (iPhone SE and mini, small Android): tighten the header so the

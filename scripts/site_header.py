@@ -62,7 +62,7 @@ def header(rel, noprint):
             '<a class="kys-brand" href="/" aria-label="Know Your Strata home"><span class="kys-glyph" aria-hidden="true">&sect;</span><span>Know Your Strata</span></a>'
             '<nav class="kys-links" aria-label="Main">%s</nav>'
             '%s'
-            '<details class="kys-menu"><summary aria-label="Menu">%s</summary><nav class="kys-menu-panel" aria-label="Main">%s</nav></details>'
+            '<details class="kys-menu"><summary aria-label="Menu">%s</summary><nav class="kys-menu-panel" aria-label="Main">%s<a class="kys-menu-app" href="/app">Get the app</a></nav></details>'
             '<button type="button" class="kys-theme" id="kysTheme" aria-label="Switch between light and dark theme" title="Light or dark">%s%s</button>'
             '</div></div>%s') % (' no-print' if noprint else '', links('d'), APP_BTN, MENU, links('m'), MOON, SUN, TOGGLE_JS)
 
