@@ -54,3 +54,13 @@
 
 /api/*
   X-Frame-Options: DENY
+
+# The installable app (December 2026). The service worker must always be
+# re-checked so a fix reaches every installed copy on its next launch, and the
+# manifest is served with its registered type.
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=3600

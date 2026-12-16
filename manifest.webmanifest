@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Know Your Strata",
+  "short_name": "Strata Tools",
+  "description": "Free compliance calculators for BC strata councils and Ontario condo boards. Every answer shows the section it rests on.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F8F5",
+  "theme_color": "#193B32",
+  "lang": "en-CA",
+  "dir": "ltr",
+  "categories": ["productivity", "utilities", "business"],
+  "icons": [
+    { "src": "/assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "BC strata tools", "short_name": "BC tools", "url": "/bc/", "icons": [{ "src": "/assets/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ontario condo tools", "short_name": "Ontario tools", "url": "/on/", "icons": [{ "src": "/assets/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "BC AGM notice deadline", "short_name": "AGM notice", "url": "/bc/agm-notice", "icons": [{ "src": "/assets/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ontario notice of meeting", "short_name": "ON notice", "url": "/on/notice-of-meeting-deadline", "icons": [{ "src": "/assets/app/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

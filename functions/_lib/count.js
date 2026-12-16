@@ -24,7 +24,8 @@ export const EVENTS = {
   pack_view: 'a Starter Pack sales page was opened',
   pack_click: 'the Stripe checkout link was clicked',
   subscribed: 'an address joined the list (counted server-side)',
-  purchased: 'a pack was paid for (counted server-side)'
+  purchased: 'a pack was paid for (counted server-side)',
+  app_installed: 'the site was installed as an app from the browser (since December 2026)'
 };
 
 // Detail is a small closed vocabulary, never free text.

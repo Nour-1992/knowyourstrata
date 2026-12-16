@@ -103,7 +103,8 @@ export async function onRequestGet({ request, env }) {
     card(t('pack_view'), 'pack page views'),
     card(t('pack_click'), 'checkout clicks'),
     card(t('purchased'), 'purchases', 'server-side, cannot be blocked'),
-    card(t('subscribed'), 'signup form submissions', 'beehiiv is the list of record')
+    card(t('subscribed'), 'signup form submissions', 'beehiiv is the list of record'),
+    card(t('app_installed'), 'app installs', 'Android and computer browsers report these; iPhone does not')
   ].join('');
 
   const funnel = `
