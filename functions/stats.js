@@ -104,6 +104,7 @@ export async function onRequestGet({ request, env }) {
     card(t('pack_click'), 'checkout clicks'),
     card(t('purchased'), 'purchases', 'server-side, cannot be blocked'),
     card(t('subscribed'), 'signup form submissions', 'beehiiv is the list of record'),
+    card(t('subscribe_blocked'), 'bot signups dropped', 'trap field, too fast, throwaway domain or failed check; since 20 Dec 2026'),
     card(t('app_installed'), 'app installs', 'Android and computer browsers report these; iPhone does not')
   ].join('');
 

@@ -430,8 +430,10 @@
         <input type="email" id="subEmail" name="email" required
                autocomplete="email" placeholder="you@yourstrata.ca"
                aria-label="Your email address">
+        <div class="sub-hp" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label for="subWebsite">Leave this field empty</label><input type="text" id="subWebsite" name="website" tabindex="-1" autocomplete="off" value=""></div>
         <button type="submit" id="subBtn">Send me the cheat sheet</button>
       </form>
+      <div id="subChallenge" class="sub-challenge" style="margin-top:12px"></div><!-- kys-guard -->
       <p class="sub-msg" id="subMsg" role="status" aria-live="polite"></p>
     </div>
     <div class="sub-done" id="subDone">
@@ -458,6 +460,11 @@
       msg=document.getElementById('subMsg'),
       panel=document.getElementById('subForm'),
       done=document.getElementById('subDone');
+  /* kys-guard (20 Dec 2026): trap field, time on page, and Turnstile once a site key is set. See functions/_lib/bot-guard.js. */
+  var started=Date.now(),trap=document.getElementById('subWebsite'),tsBox=document.getElementById('subChallenge'),tsToken='',tsLoaded=false,tsKey=''/*kys-turnstile-sitekey*/;
+  function tsLoad(){if(!tsKey||tsLoaded||!tsBox)return;tsLoaded=true;window.kysTsReady=function(){window.turnstile.render(tsBox,{sitekey:tsKey,size:'flexible',callback:function(t){tsToken=t;},'expired-callback':function(){tsToken='';},'error-callback':function(){tsToken='';}});};var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=kysTsReady&render=explicit';s.async=true;document.head.appendChild(s);}
+  function tsReset(){tsToken='';if(window.turnstile&&tsBox&&tsLoaded){try{window.turnstile.reset(tsBox);}catch(e){}}}
+  email.addEventListener('focus',tsLoad);
 
   function fail(text){
     msg.textContent=text;
@@ -477,6 +484,7 @@
       email.focus();
       return;
     }
+    if(tsKey&&!tsToken){tsLoad();fail('One moment: a quick check that you are not a bot is running below. Press the button again when it shows a tick.');return;}
     msg.style.display='none';
     btn.disabled=true;
     btn.textContent='Sending…';
@@ -484,7 +492,7 @@
     fetch('/api/subscribe',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({email:value})
+      body:JSON.stringify({email:value,website:trap?trap.value:'',elapsed:Date.now()-started,turnstile:tsToken})
     }).then(function(r){
       return r.json().catch(function(){return {ok:false,error:'bad_response'};});
     }).then(function(data){
@@ -496,7 +504,7 @@
       }
       if(data&&data.error==='invalid_email'){
         fail('That email address does not look right — please check it.');
-      } else if(data&&data.error==='paused'){fail('Signups are paused for today. Please try again tomorrow.');} else if(data&&data.error==='rate_limited'){
+      } else if(data&&data.error==='paused'){fail('Signups are paused for today. Please try again tomorrow.');} else if(data&&data.error==='challenge'){tsReset();fail('The check that you are not a bot did not go through. Please try again.');} else if(data&&data.error==='rate_limited'){
         fail('Too many attempts just now. Please try again in a minute.');
       } else if(data&&data.error==='not_configured'){
         fail('The signup service is temporarily unavailable. Please try again later.');

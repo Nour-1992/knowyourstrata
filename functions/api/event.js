@@ -13,7 +13,7 @@
  * the shape of the allowlist to a prober, and must never give the page a
  * reason to show an error to a council trying to calculate a deadline.
  */
-import { count } from '../_lib/count.js';
+import { count, SERVER_ONLY } from '../_lib/count.js';
 import { originAllowed } from '../_lib/origin.js';
 
 const NO_CONTENT = { status: 204, headers: { 'Cache-Control': 'no-store' } };
@@ -44,6 +44,9 @@ export async function onRequestPost({ request, env }) {
     // Bounded before anything touches the database.
     if (typeof name !== 'string' || name.length > 40) return new Response(null, NO_CONTENT);
     if (typeof detail !== 'string' || detail.length > 60) return new Response(null, NO_CONTENT);
+
+    // Server-side events are never taken from the browser (20 December 2026).
+    if (SERVER_ONLY.has(name)) return new Response(null, NO_CONTENT);
 
     await count(env, name, detail);
   } catch (err) {

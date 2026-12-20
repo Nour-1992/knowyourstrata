@@ -24,6 +24,7 @@ export const EVENTS = {
   pack_view: 'a Starter Pack sales page was opened',
   pack_click: 'the Stripe checkout link was clicked',
   subscribed: 'an address joined the list (counted server-side)',
+  subscribe_blocked: 'a signup was dropped as a bot, by reason (counted server-side, since 20 December 2026)',
   purchased: 'a pack was paid for (counted server-side)',
   app_installed: 'the site was installed as an app from the browser (since December 2026)'
 };
@@ -44,6 +45,12 @@ const TOOL_SLUGS = new Set([
 // until 2026-10-16 the seven newest Ontario tools were missing and dropped.
 export { TOOL_SLUGS };
 const PACKS = new Set(['bc', 'on']);
+const BLOCK_REASONS = new Set(['trap', 'fast', 'throwaway', 'challenge']);
+
+// Counted only by the server. /api/event refuses these, so a script posting to
+// it cannot inflate the signup count (which also drives the daily cap) or the
+// purchase count.
+export const SERVER_ONLY = new Set(['subscribed', 'subscribe_blocked', 'purchased']);
 
 export function validate(name, detail) {
   if (!Object.prototype.hasOwnProperty.call(EVENTS, name)) return null;
@@ -54,6 +61,9 @@ export function validate(name, detail) {
   }
   if (name === 'pack_view' || name === 'pack_click' || name === 'purchased') {
     return PACKS.has(detail) ? { name, detail } : null;
+  }
+  if (name === 'subscribe_blocked') {
+    return BLOCK_REASONS.has(detail) ? { name, detail } : null;
   }
   return { name, detail: '' };   // subscribed carries no detail
 }

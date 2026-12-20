@@ -16,6 +16,7 @@
 
 import { count } from '../_lib/count.js';
 import { originAllowed } from '../_lib/origin.js';
+import { screen, verifyTurnstile } from '../_lib/bot-guard.js';
 
 const BEEHIIV_API = 'https://api.beehiiv.com/v2';
 
@@ -83,15 +84,20 @@ export async function onRequestPost({ request, env }) {
   }
 
   let email = '';
+  let fields = {};
   try {
     const contentType = request.headers.get('content-type') || '';
     if (contentType.includes('application/json')) {
       const body = await request.json();
-      email = (body && body.email) || '';
+      fields = (body && typeof body === 'object') ? body : {};
     } else {
       const form = await request.formData();
-      email = form.get('email') || '';
+      fields = {
+        email: form.get('email'), website: form.get('website'),
+        elapsed: form.get('elapsed'), turnstile: form.get('cf-turnstile-response')
+      };
     }
+    email = fields.email || '';
   } catch (err) {
     return json({ ok: false, error: 'bad_request' }, 400);
   }
@@ -99,6 +105,24 @@ export async function onRequestPost({ request, env }) {
   email = String(email).trim();
   if (!looksLikeEmail(email)) {
     return json({ ok: false, error: 'invalid_email' }, 400);
+  }
+
+  /* 4. Bot screening (20 December 2026, see _lib/bot-guard.js): a trap field,
+     a minimum time on the page, and throwaway domains. A bot gets the same
+     plain success a person does and nothing reaches beehiiv. These run before
+     the daily cap, so a bot can no longer use up the day's 10 places. */
+  const reason = screen({ email, website: fields.website, elapsed: fields.elapsed });
+  if (reason) {
+    await count(env, 'subscribe_blocked', reason);
+    return json({ ok: true }, 200);
+  }
+
+  // 5. Cloudflare Turnstile, once TURNSTILE_SECRET_KEY is set. A failed check
+  //    is shown to the visitor, because a person can simply try again.
+  const challenge = await verifyTurnstile(env, fields.turnstile);
+  if (challenge === 'fail') {
+    await count(env, 'subscribe_blocked', 'challenge');
+    return json({ ok: false, error: 'challenge' }, 400);
   }
 
   if (await acceptedToday(env) >= DAILY_CAP) {
