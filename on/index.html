@@ -204,7 +204,7 @@
       panel=document.getElementById('subForm'),
       done=document.getElementById('subDone');
   /* kys-guard (20 Dec 2026): trap field, time on page, and Turnstile once a site key is set. See functions/_lib/bot-guard.js. */
-  var started=Date.now(),trap=document.getElementById('subWebsite'),tsBox=document.getElementById('subChallenge'),tsToken='',tsLoaded=false,tsKey=''/*kys-turnstile-sitekey*/;
+  var started=Date.now(),trap=document.getElementById('subWebsite'),tsBox=document.getElementById('subChallenge'),tsToken='',tsLoaded=false,tsKey='0x4AAAAAAG5Xqmv05mBMCzx1'/*kys-turnstile-sitekey*/;
   function tsLoad(){if(!tsKey||tsLoaded||!tsBox)return;tsLoaded=true;window.kysTsReady=function(){window.turnstile.render(tsBox,{sitekey:tsKey,size:'flexible',callback:function(t){tsToken=t;},'expired-callback':function(){tsToken='';},'error-callback':function(){tsToken='';}});};var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=kysTsReady&render=explicit';s.async=true;document.head.appendChild(s);}
   function tsReset(){tsToken='';if(window.turnstile&&tsBox&&tsLoaded){try{window.turnstile.reset(tsBox);}catch(e){}}}
   email.addEventListener('focus',tsLoad);
