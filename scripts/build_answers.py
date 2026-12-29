@@ -55,8 +55,8 @@ def question(t):
 def llms():
     out = ['# Know Your Strata', '',
            '> Free compliance calculators for British Columbia strata councils and Ontario condo boards. '
-           'Every answer cites the section of the statute or regulation it rests on and the date a person last '
-           'verified it. The sources are re-checked automatically every Monday.', '',
+           'Every answer cites the section of the statute or regulation it rests on and the date the law was last '
+           'checked. The sources are checked automatically every Monday.', '',
            'Each tool page states a short answer under its heading, then the calculator, then the full explanation '
            'with quoted sections. General information, not legal advice.', '']
     for prov, title in (('BC', 'British Columbia (Strata Property Act)'), ('ON', 'Ontario (Condominium Act, 1998)')):

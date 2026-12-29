@@ -10,8 +10,9 @@
 # still gets made automatically; merging it is one click instead of running a
 # script.
 #
-# On a LEGAL week it edits nothing but the badge, which it sets to "under
-# human review", and labels the PR so it cannot be mistaken for routine.
+# On a LEGAL week the "Law checked" date stays where it is for the province
+# concerned, the note under it says a change is being reviewed, and the PR is
+# labelled so it cannot be mistaken for routine.
 #
 # ONE-TIME SETUP
 #   1. Repo Settings -> Secrets and variables -> Actions -> New secret
@@ -122,20 +123,20 @@ jobs:
                 console.log();
                 for (const x of s.legalSources) console.log(`- \`${x.id}\` is **${x.status}**`);
                 console.log();
-                console.log("Only the badge was changed, to \"under human review\". No currency date was advanced and no tool logic was touched.");
+                console.log("The Law checked date was held for the province concerned and the note under it now says a change is being reviewed. No tool logic was touched.");
                 console.log();
                 console.log("Before merging: re-read the affected sections on the official consolidation, check the pack content that depends on them, and correct the /monitoring headline claim, which is now false.");
               } else {
                 console.log("## Editorial only. No legal text moved.");
                 console.log();
-                if (s.currency.length) { console.log("Consolidation stamps advanced:"); for (const c of s.currency) console.log(`- ${c}`); }
-                else console.log("Quiet week. Badge refresh only.");
+                if (s.currency.length) { console.log("Consolidation dates that moved at the source (not printed on tool pages):"); for (const c of s.currency) console.log(`- ${c}`); }
+                else console.log("Quiet week. Date refresh only.");
               }
               console.log();
-              console.log(`Badge: ${s.badge.occurrences} occurrences across ${s.badge.files} pages.`);
+              console.log(`Stamps and notes: ${s.badge.occurrences} across ${s.badge.files} pages.`);
               console.log(`> ${s.badge.text}`);
               console.log();
-              console.log("Guarded: no `verified` provenance date moved, `monitoring.html` untouched, and pages deliberately held at an older currency carry neither literal so they cannot be hit.");
+              console.log("`monitoring.html` is not edited by this job.");
               if (s.errors.length) { console.log(); console.log("### Errors"); for (const e of s.errors) console.log(`- ${e}`); }
             '
           } > "$BODY"

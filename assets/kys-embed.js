@@ -6,7 +6,7 @@
  * cannot:
  *
  *  1. adds a credit line linking back to the full page, where the explanation,
- *     the quoted sections and the verification date live;
+ *     the quoted sections and the date of the last check live;
  *  2. opens every link in a new tab, so a council member on someone else's
  *     website is never navigated away inside a small frame;
  *  3. tells the host page how tall the calculator is, so /assets/embed.js on
@@ -41,7 +41,7 @@
           a.href = href;
           a.textContent = 'Know Your Strata';
           p.appendChild(a);
-          p.appendChild(document.createTextNode(' · the full rule, the quoted sections and the date it was verified'));
+          p.appendChild(document.createTextNode(' · the full rule, the quoted sections and the date the law was last checked'));
           wrap.appendChild(p);
         }
 
