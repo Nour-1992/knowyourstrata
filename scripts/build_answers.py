@@ -66,6 +66,9 @@ def llms():
                 out.append('- [%s](%s%s): %s %s (%s)' % (t['name'], SITE, t['href'], question(t), t['answer'], t['answer_cite']))
         out.append('')
     out += ['## Guides', '',
+            '- [Why BC strata fines get cancelled: 110 tribunal decisions from 2026](%s/bc/strata-fines-study): '
+            'of 83 Civil Resolution Tribunal decisions that ruled on strata fines, some or all of the fines were cancelled in 62, '
+            'and process was the main reason in 47 of those (Strata Property Act s. 135)' % SITE,
             '- [What changes for Ontario condo boards on December 31, 2026](%s/on/december-31-2026-changes): '
             'the new requisition process (prescribed form, 20 day board answer, 40 day meeting clock), the reserved seat '
             'moving to non-leased voting units, and which date decides (O. Reg. 48/01 ss. 79 to 81)' % SITE,
