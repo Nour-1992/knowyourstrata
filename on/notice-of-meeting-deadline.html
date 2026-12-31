@@ -363,14 +363,14 @@
     <p>Do the math on CAO's own number, though, and it's tighter than it looks: 5 days to send the Preliminary Notice, plus the mandatory 20-day gap before the Notice of Meeting, plus the mandatory 15-day gap before the meeting itself, comes to 40 days — five more than the 35-day cap the Act sets in s. 46(4)(b). Following CAO's 5-day guidance to the letter and then the statutory minimums to the letter can't both fit inside 35 days. A board that wants to actually hit the 35-day deadline has less runway than CAO's recommended practice implies.</p>
 
     <h2 style="margin-top:32px">From December 31, 2026: a 20 day response, then 40 days</h2>
-    <p>Section 46 is repealed and replaced on December 31, 2026 (2015, c. 28, Sched. 1, s. 40). Which version applies turns on one fact, the day the board received the requisition: one received before December 31 stays under the old section to the end, even if its meeting lands in January (O. Reg. 48/01 s. 80). For one received on or after that day:</p>
+    <p>Section 46 was repealed and replaced on December 31, 2026 (2015, c. 28, Sched. 1, s. 40). Which version applies turns on one fact, the day the board received the requisition: one received before December 31 stays under the old section to the end, even if its meeting lands in January (O. Reg. 48/01 s. 80). For one received on or after that day:</p>
     <ul>
       <li>The board must respond in writing within 20 days, saying it will call and hold the meeting or why the requisition does not comply. No response counts as agreeing. <span class="ref">s. 46(7), (10); O. Reg. 48/01 s. 12.2.3</span></li>
       <li>If it agrees, or is deemed to, it must call and hold the meeting within 40 days after the 20 day response period ends, unless the requisitionists asked for the business to go to the next AGM instead. <span class="ref">s. 46(11)</span></li>
       <li>The 15 and 20 day notice minimums in s. 47(1) still apply inside that window, so the calculator works the Notice of Meeting and Preliminary Notice back from the last permitted meeting day.</li>
       <li>There is no requisitionist self-help meeting any more. A refused requisition can be revised within 10 days or taken to the Condominium Authority Tribunal or the court within 20 days. <span class="ref">s. 46(13), (15)</span></li>
     </ul>
-    <p>CAO's 5-day Preliminary Notice guidance was written for the old 35-day cap and is not applied to the new clock. Who may requisition, the prescribed form and the rest of the change are on <a href="/on/december-31-2026-changes">what changes for Ontario boards on December 31, 2026</a>.</p>
+    <p>CAO's 5-day Preliminary Notice guidance was written for the old 35-day cap and is not applied to the new clock. Who may requisition, the prescribed form and the rest of the change are on <a href="/on/december-31-2026-changes">what changed for Ontario boards on December 31, 2026</a>.</p>
 
     <h2 style="margin-top:32px">Do by-laws change any of this?</h2>
     <p>We checked. The only by-law power over notice we found in s. 47 is in subsection (6) — a by-law can restrict giving notice by electronic communication, or set extra conditions for it. Nothing in ss. 45.1, 46 or 47 lets a by-law shorten or lengthen the 15-day, 20-day, 35-day or 45-day counts themselves. That's different from quorum, where a registered by-law can hold quorum at 25% throughout (s. 50(1.2)) — there's no equivalent override here.</p>
@@ -712,7 +712,6 @@
 
       resultBoard.style.display='none';
       resultReq.style.display='block';
-      current={isReq:true,requisition:r,meetBy:meetBy,noticeLatest:noticeLatest,prelimRecommended:prelimRecommended};
     }
 
     result.style.display='block';
@@ -773,7 +772,7 @@
     if(!current.isReq){
       s='For our meeting on '+fmt.format(current.meeting)+', the Preliminary Notice must be sent no later than '+
         fmt.format(current.prelimBy)+' and the Notice of Meeting no later than '+fmt.format(current.noticeBy)+
-        ", under Condominium Act, 1998 s. 47(1)(b)-(c). Verified August 27, 2026.";
+        ", under Condominium Act, 1998 s. 47(1)(b)-(c). "+document.querySelector('.law-checked').textContent+".";
     } else if(current.isNew){
       s='For a requisition the board received on '+fmt.format(current.requisition)+
         ' (Condominium Act, 1998 s. 46 as replaced December 31, 2026): the board must respond in writing by '+fmt.format(current.resp.date)+

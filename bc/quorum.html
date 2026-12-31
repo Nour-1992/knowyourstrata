@@ -537,7 +537,6 @@
       copiedNote=document.getElementById('copiedNote');
 
   var fmtDate=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'long',day:'numeric'});
-  var VERIFIED=new Date(2026,7,27);
 
   // s. 48(2): 1/3 of the strata corporation's votes, or 2/3 where there are
   // fewer than 4 strata lots or fewer than 4 owners. Integer division keeps
@@ -680,7 +679,7 @@
         (attended===1?' vote':' votes')+' in total — quorum '+(attended>=q.required?'met.':'NOT met, short by '+(q.required-attended)+'.');
     }
     s+=' If quorum is not present within 1/2 hour, the meeting adjourns to the same day the following week, and if quorum is still absent 1/2 hour after that meeting is called, the eligible voters present constitute a quorum (s. 48(3)).'+
-      ' Section 48 applies subject to our registered bylaws. Verified '+fmtDate.format(VERIFIED)+' against the Strata Property Act.';
+      ' Section 48 applies subject to our registered bylaws. '+document.querySelector('.law-checked').textContent+' against the Strata Property Act.';
 
     copyToClipboard(s);
   });

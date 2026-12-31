@@ -551,7 +551,7 @@
     var total=16+extra;
     var m=parseLocal(meeting.value);
     var sendBy=minusDays(m,total);
-    var sentence='For our meeting on '+fmt.format(m)+', notice must be sent no later than '+fmt.format(sendBy)+" under BC's "+total+'-day calculation (Strata Property Act s. 45).';
+    var sentence='For our meeting on '+fmt.format(m)+', notice must be sent no later than '+fmt.format(sendBy)+" under BC's "+total+'-day calculation (Strata Property Act s. 45). '+document.querySelector('.law-checked').textContent+'.';
     copyToClipboard(sentence);
   });
 })();

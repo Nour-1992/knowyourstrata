@@ -558,7 +558,6 @@
 
   var fmtMoney=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
   var fmtDate=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'long',day:'numeric'});
-  var VERIFIED=new Date(2026,7,18);
 
   function addUnitRow(label,ent){
     var row=document.createElement('div');
@@ -746,7 +745,7 @@
       'A different formula only applies if adopted by unanimous vote and filed at the Land Title Office under s. 100. '+
       'Entitlement numbers come from the Schedule of Unit Entitlement (s. 246). '+
       'Standard residential formula only — non-residential, mixed-use and phased stratas can vary under the regulations. '+
-      'Verified '+fmtDate.format(VERIFIED)+' against the Strata Property Act. Full per-unit annual and monthly breakdown below.';
+      ''+document.querySelector('.law-checked').textContent+' against the Strata Property Act. Full per-unit annual and monthly breakdown below.';
     copyToClipboard(sentence);
   });
 
